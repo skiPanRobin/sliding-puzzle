@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>滑动拼图</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 主菜单 -->
+    <div id="menu" class="screen active">
+        <h1>滑动拼图</h1>
+        <p class="subtitle">选择模式和难度开始游戏</p>
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="sliding">华容道</button>
+            <button class="mode-btn" data-mode="swap">置换拼图</button>
+        </div>
+        <div class="difficulty-buttons">
+            <button class="diff-btn" data-size="3">3×3</button>
+            <button class="diff-btn" data-size="4">4×4</button>
+            <button class="diff-btn" data-size="5">5×5</button>
+            <button class="diff-btn" data-size="6">6×6</button>
+            <button class="diff-btn" data-size="7">7×7</button>
+            <button class="diff-btn" data-size="8">8×8</button>
+        </div>
+        <button id="leaderboard-btn" class="secondary-btn">排行榜</button>
+    </div>
+
+    <!-- 游戏界面 -->
+    <div id="game" class="screen">
+        <div class="game-header">
+            <button id="back-btn" class="icon-btn">←</button>
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-label">时间</span>
+                    <span id="timer">00:00</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">步数</span>
+                    <span id="moves">0</span>
+                </div>
+            </div>
+        </div>
+        <div id="board-container">
+            <div id="board"></div>
+        </div>
+        <button id="help-btn" class="action-btn">援助</button>
+        <button id="restart-btn" class="action-btn">重新开始</button>
+    </div>
+
+    <!-- 排行榜 -->
+    <div id="leaderboard" class="screen">
+        <h2>排行榜</h2>
+        <div class="leaderboard-filters">
+            <button class="mode-filter-btn active" data-mode="sliding">华容道</button>
+            <button class="mode-filter-btn" data-mode="swap">置换拼图</button>
+        </div>
+        <div class="leaderboard-filters">
+            <button class="filter-btn active" data-size="3">3×3</button>
+            <button class="filter-btn" data-size="4">4×4</button>
+            <button class="filter-btn" data-size="5">5×5</button>
+            <button class="filter-btn" data-size="6">6×6</button>
+            <button class="filter-btn" data-size="7">7×7</button>
+            <button class="filter-btn" data-size="8">8×8</button>
+        </div>
+        <div class="leaderboard-list">
+            <table id="leaderboard-table">
+                <thead>
+                    <tr>
+                        <th>排名</th>
+                        <th>昵称</th>
+                        <th>时间</th>
+                        <th>步数</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboard-body">
+                </tbody>
+            </table>
+            <p id="no-scores" class="no-scores">暂无记录</p>
+        </div>
+        <button id="back-to-menu-btn" class="action-btn">返回</button>
+    </div>
+
+    <!-- 胜利弹窗 -->
+    <div id="victory-modal" class="modal">
+        <div class="modal-content">
+            <h2>恭喜过关!</h2>
+            <div class="victory-stats">
+                <p>用时: <span id="final-time">00:00</span></p>
+                <p>步数: <span id="final-moves">0</span></p>
+            </div>
+            <div class="nickname-input">
+                <input type="text" id="nickname" placeholder="输入昵称" maxlength="10">
+            </div>
+            <div class="modal-buttons">
+                <button id="save-score-btn" class="primary-btn">保存成绩</button>
+                <button id="replay-btn" class="secondary-btn">再来一局</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/board.js"></script>
+    <script src="js/tile.js"></script>
+    <script src="js/timer.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
